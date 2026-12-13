@@ -97,11 +97,11 @@ False-positive volume (predicted components touching no GT voxel): WT 1231.6 mm�
 
 | Run | Hardware | Dice WT | Dice TC | Dice ET | Mean |
 |---|---|---|---|---|---|
-| Local (shipped checkpoint) | RTX 3050 Laptop, 4.29 GB | 0.891 | 0.839 | 0.791 | **0.840** |
-| Kaggle | **Tesla T4, 15.6 GB** | 0.892 | 0.841 | 0.793 | **0.842** |
+| Local — `best_model.pt` (repo) | RTX 3050 Laptop, 4.29 GB | 0.891 | 0.839 | 0.791 | **0.840** |
+| Kaggle — T4-trained checkpoint | **Tesla T4, 15.6 GB** | 0.892 | 0.841 | 0.793 | **0.842** |
 
-Both evaluated on the **same 92-patient split** with the epoch-26 checkpoint and no TTA.
-The ~0.002 Dice agreement across a different GPU, driver and PyTorch build confirms the
+Both evaluated on the **same 92-patient split**, each with its own epoch-26 checkpoint and no
+TTA. The ~0.002 Dice agreement across a different GPU, driver and PyTorch build confirms the
 result is stable and reproducible.
 
 ### 3.3 Robustness (preliminary — *not* clinical robustness)
@@ -154,11 +154,22 @@ Observed on the T4:
 * **Phase 1** — 457/457 cases inspected, all 240×240×155 · LPS · no NaN/Inf.
 * **Phase 3** — Train = 365, Val = 92 (seed 42).
 * **Pilot** — peak VRAM **2.09 GB**, ≈0.28 s/optimiser step.
-* **Training** — advanced **33 epochs in ≈5.3 h** (≈505–536 s/epoch) before the session ended.
-* **Validation** (epoch-26 checkpoint) — Dice WT 0.8925 · TC 0.8406 · ET 0.7928; HD95 WT 10.58 · TC 7.03 · ET 6.59 mm.
+* **Training** — a fresh from-scratch run advanced **33 epochs in ≈5.3 h** (≈505–536 s/epoch)
+  before the session was cut; validation Dice within that run peaked at **mean 0.892** (epoch 31).
+* **Validation** — on the T4-trained epoch-26 checkpoint: Dice WT 0.8925 · TC 0.8406 · ET 0.7928;
+  HD95 WT 10.58 · TC 7.03 · ET 6.59 mm.
+* **Inference** — all **115** test cases predicted in **150 s** (1.31 s/case); the archive was
+  re-verified on the T4 (`VALID SUBMISSION`).
 * The fail-fast gate worked as designed: one validation attempt aborted immediately on a
   missing-modality error (unextended config paths) and was re-run successfully after the
   data root was corrected.
+
+> **Provenance note.** The notebook's validation and inference used a **T4-trained** epoch-26
+> checkpoint — its embedded config is rooted at `/kaggle/working/pixels-to-prognosis` with the
+> cache disabled, saved mean Dice 0.8959. The checkpoint shipped in this repo
+> (`checkpoints/best_model.pt`) is instead the **RTX 3050** run (config rooted at
+> `d:/pixels-to-prognosis`, cache enabled, mean Dice 0.8937). These are two distinct models;
+> both are reported in §3.2.
 
 ---
 
@@ -166,14 +177,14 @@ Observed on the T4:
 
 | Run | Hardware | Epochs | Wall time |
 |---|---|---|---|
-| Local (shipped checkpoint) | RTX 3050 Laptop, 4.29 GB VRAM | 38 / 40 | ≈5.84 h (≈3.25 h effective; two machine-sleep gaps) |
-| Kaggle | Tesla T4, 15.64 GB VRAM | 33 (interrupted) | ≈5.3 h |
+| Local — `checkpoints/best_model.pt` (repo) | RTX 3050 Laptop, 4.29 GB VRAM | 38 / 40 | ≈5.84 h (≈3.25 h effective; two machine-sleep gaps) |
+| Kaggle — T4-trained checkpoint | Tesla T4, 15.64 GB VRAM | 33 (session-cut) | ≈5.3 h |
 
 Measured on the T4 at ≈505–536 s/epoch, a full 40-epoch run **extrapolates to ≈6.4 h** of
 training (≈7 h including validation and inference) — inside the 9 h budget. Because the T4
-run was **interrupted before the full schedule completed**, this is an extrapolation from
-measured per-epoch times, **not** a completed end-to-end measurement; the official
-**9 T4-GPU-hour compliance therefore remains unconfirmed** and is not claimed.
+run was **cut by the session limit before the full schedule completed**, this is an
+extrapolation from measured per-epoch times, **not** a completed end-to-end measurement; the
+official **9 T4-GPU-hour compliance therefore remains unconfirmed** and is not claimed.
 
 `logs/compute_log.csv` records measured compute only (GPU model, VRAM, wall-clock, best
 epoch). It contains **no T4 conversion estimates**.
@@ -226,9 +237,11 @@ pixels-to-prognosis/
 
 ## 9. Honesty & limitations
 
-* **Compute:** the full training run was on a **4.29 GB RTX 3050 Laptop, not a T4**; the T4
-  execution was interrupted mid-training. The **9 T4-GPU-hour budget is not verified**, and
-  no T4-hour conversion is presented as fact.
+* **Compute:** training was performed on **two machines** — a 4.29 GB **RTX 3050 Laptop**
+  (the repo's shipped `best_model.pt`, 38 epochs) and a **Kaggle Tesla T4** (a from-scratch
+  run cut at epoch 33 by the session limit; the notebook's validated and inferred epoch-26
+  checkpoint is T4-trained). Neither run completed the full 40-epoch schedule end-to-end, so
+  the **9 T4-GPU-hour budget is not verified** and no T4-hour conversion is presented as fact.
 * **Monitor-key bug (documented):** the trainer silently fell back from `val_dice_ET` to
   `val_mean_dice` for checkpoint selection because of a casing mismatch. Mean Dice and ET
   Dice both peaked at **epoch 26**, so the saved model is unaffected.
