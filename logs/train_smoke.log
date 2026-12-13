@@ -1,0 +1,76 @@
+﻿python : [17:40:11] INFO Device: cuda
+At line:15 char:4306
++ ... les\@vscode\ripgrep\bin'; python src/train.py --epochs 1 2>&1 | Tee-O ...
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([17:40:11] INFO Device: cuda:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[17:40:11] INFO GPU: NVIDIA GeForce RTX 3050 Laptop GPU | VRAM 4.29 GB
+[17:40:11] INFO Train=365 Val=92 seed=42
+[17:40:12] INFO Model: unet  params=12.70M
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+[17:40:30] INFO ep1 it0/730 loss=2.4914 lr=0.00e+00
+[17:40:41] INFO ep1 it20/730 loss=2.4787 lr=2.20e-06
+[17:40:56] INFO ep1 it40/730 loss=2.4788 lr=5.49e-06
+[17:41:08] INFO ep1 it60/730 loss=2.4517 lr=7.69e-06
+[17:41:23] INFO ep1 it80/730 loss=2.5196 lr=1.10e-05
+[17:41:33] INFO ep1 it100/730 loss=2.5596 lr=1.32e-05
+[17:41:50] INFO ep1 it120/730 loss=2.5165 lr=1.65e-05
+[17:42:09] INFO ep1 it140/730 loss=2.4972 lr=1.87e-05
+[17:42:25] INFO ep1 it160/730 loss=2.4662 lr=2.20e-05
+[17:42:42] INFO ep1 it180/730 loss=2.3983 lr=2.42e-05
+[17:42:58] INFO ep1 it200/730 loss=2.2942 lr=2.75e-05
+[17:43:12] INFO ep1 it220/730 loss=2.4188 lr=2.97e-05
+[17:43:34] INFO ep1 it240/730 loss=2.4871 lr=3.30e-05
+[17:43:48] INFO ep1 it260/730 loss=2.3772 lr=3.52e-05
+[17:44:03] INFO ep1 it280/730 loss=2.2194 lr=3.85e-05
+[17:44:17] INFO ep1 it300/730 loss=2.3035 lr=4.07e-05
+[17:44:34] INFO ep1 it320/730 loss=2.2881 lr=4.40e-05
+[17:44:54] INFO ep1 it340/730 loss=2.2231 lr=4.62e-05
+[17:45:09] INFO ep1 it360/730 loss=2.1901 lr=4.95e-05
+[17:45:24] INFO ep1 it380/730 loss=2.3321 lr=5.16e-05
+[17:45:45] INFO ep1 it400/730 loss=2.3416 lr=5.49e-05
+[17:45:58] INFO ep1 it420/730 loss=2.2229 lr=5.71e-05
+[17:46:13] INFO ep1 it440/730 loss=2.0714 lr=6.04e-05
+[17:46:22] INFO ep1 it460/730 loss=2.2896 lr=6.26e-05
+[17:46:36] INFO ep1 it480/730 loss=2.2423 lr=6.59e-05
+[17:46:52] INFO ep1 it500/730 loss=1.9832 lr=6.81e-05
+[17:47:08] INFO ep1 it520/730 loss=2.1656 lr=7.14e-05
+[17:47:25] INFO ep1 it540/730 loss=1.9193 lr=7.36e-05
+[17:47:45] INFO ep1 it560/730 loss=2.1429 lr=7.69e-05
+[17:47:59] INFO ep1 it580/730 loss=1.9818 lr=7.91e-05
+[17:48:20] INFO ep1 it600/730 loss=2.0233 lr=8.24e-05
+[17:48:32] INFO ep1 it620/730 loss=1.9907 lr=8.46e-05
+[17:48:48] INFO ep1 it640/730 loss=2.0153 lr=8.79e-05
+[17:49:00] INFO ep1 it660/730 loss=2.1325 lr=9.01e-05
+[17:49:17] INFO ep1 it680/730 loss=2.0253 lr=9.34e-05
+[17:49:31] INFO ep1 it700/730 loss=1.9070 lr=9.56e-05
+[17:49:48] INFO ep1 it720/730 loss=1.8409 lr=9.89e-05
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+Traceback (most recent call last):
+  File "D:\pixels-to-prognosis\src\train.py", line 263, in <module>
+    main()
+    ~~~~^^
+  File "D:\pixels-to-prognosis\src\train.py", line 259, in main
+    train(cfg, device)
+    ~~~~~^^^^^^^^^^^^^
+  File "D:\pixels-to-prognosis\src\train.py", line 191, in train
+    metrics = quick_val_dice(model, cfg, val_ids, device,
+                             max_cases=tr_cfg.get("val_subset", 16))
+  File "C:\Users\asus\Lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\pixels-to-prognosis\src\train.py", line 68, in quick_val_dice
+    res = predict_case(cfg, model, cid, train_dir, device, tta=False)
+  File "D:\pixels-to-prognosis\src\inference.py", line 83, in predict_case
+    cropped = place_crop_back(labels_padded, offsets, case.image.shape[1:])
+  File "D:\pixels-to-prognosis\src\preprocessing.py", line 102, in place_crop_back
+    out[(..., *dst)] = cropped[(..., *src)]
+    ~~~^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (142,174,155) into shape (85,133,105)

@@ -1,0 +1,6 @@
+corruption,dice_WT,dice_TC,dice_ET,dice_mean,n_cases
+clean,0.8794,0.9141,0.876,0.8899,8
+missing_modality,0.6707,0.8023,0.7761,0.7497,8
+noise,0.8655,0.907,0.8694,0.8806,8
+intensity_shift,0.8793,0.9141,0.876,0.8898,8
+misalignment,0.8719,0.9073,0.87,0.8831,8

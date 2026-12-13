@@ -1,0 +1,2 @@
+run,arch,patch,batch,accum,loss,best_metric,best_epoch,total_epochs
+20261212-234409,unet,128x128x128,1,8,dice_ce,0.89365,26,38

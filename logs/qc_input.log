@@ -1,0 +1,11 @@
+﻿python : C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or 
+chardet (7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+At line:15 char:4306
++ ... ripgrep\bin'; python -u src/quality_control.py --mode qc 2>&1 | Tee-O ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\asus\L...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[00:09:03] INFO Input QC: 572 cases, severity counts = {'ok': 571, 'warn': 1}
+[00:09:03] INFO Wrote d:\pixels-to-prognosis\reports\input_qc.csv

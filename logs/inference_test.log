@@ -1,0 +1,24 @@
+﻿python : [00:06:00] INFO Loaded checkpoint checkpoints/best_model.pt (epoch 26)
+At line:15 char:4306
++ ... pgrep\bin'; python -u src/inference.py --checkpoint checkpoints/best_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([00:06:00] INFO...l.pt (epoch 26):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+[00:07:05] INFO Predicted 10/115
+[00:07:21] INFO Predicted 20/115
+[00:07:36] INFO Predicted 30/115
+[00:07:52] INFO Predicted 40/115
+[00:08:07] INFO Predicted 50/115
+[00:08:23] INFO Predicted 60/115
+[00:08:38] INFO Predicted 70/115
+[00:08:54] INFO Predicted 80/115
+[00:09:08] INFO Predicted 90/115
+[00:09:22] INFO Predicted 100/115
+[00:09:36] INFO Predicted 110/115
+[00:09:43] INFO Predicted 115/115
+[00:09:43] INFO Inference on 115 cases in 223.2s (1.94s/case)
+[00:09:44] INFO Wrote d:\pixels-to-prognosis\predictions\predictions.zip with 115 masks

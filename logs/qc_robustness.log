@@ -1,0 +1,15 @@
+﻿python : C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or 
+chardet (7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+At line:15 char:4306
++ ... pgrep\bin'; python -u src/quality_control.py --mode robustness --case ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\asus\L...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[00:13:53] INFO robustness clean            WT=0.879 TC=0.914 ET=0.876 mean=0.890
+[00:13:53] INFO robustness missing_modality WT=0.671 TC=0.802 ET=0.776 mean=0.750
+[00:13:53] INFO robustness noise            WT=0.865 TC=0.907 ET=0.869 mean=0.881
+[00:13:53] INFO robustness intensity_shift  WT=0.879 TC=0.914 ET=0.876 mean=0.890
+[00:13:53] INFO robustness misalignment     WT=0.872 TC=0.907 ET=0.870 mean=0.883
+[00:13:53] INFO Wrote d:\pixels-to-prognosis\reports\robustness_results.csv

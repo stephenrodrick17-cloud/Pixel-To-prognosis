@@ -1,0 +1,18 @@
+﻿python : C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or 
+chardet (7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+At line:15 char:4306
++ ... @vscode\ripgrep\bin'; python -u src/verify_submission.py 2>&1 | Tee-O ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\asus\L...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[00:10:58] INFO ============================================================
+[00:10:58] INFO expected test IDs : 115
+[00:10:58] INFO mask files on disk: 115
+[00:10:58] INFO missing masks     : 0 []
+[00:10:58] INFO malformed masks   : 0 []
+[00:10:58] INFO zip entries       : 115
+[00:10:58] INFO label values seen : {0: 115, 1: 112, 2: 115, 3: 115}
+[00:10:58] INFO RESULT            : VALID SUBMISSION
+[00:10:58] INFO ============================================================

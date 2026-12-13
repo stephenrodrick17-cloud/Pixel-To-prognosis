@@ -1,0 +1,36 @@
+﻿python : C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or 
+chardet (7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+At line:15 char:4306
++ ... pgrep\bin'; python -u src/validate.py --checkpoint checkpoints/best_m ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\asus\L...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[23:44:59] INFO Evaluating 92 val patients (ckpt epoch 26, tta=False)
+[23:47:57] INFO Evaluated 10/92
+[23:50:00] INFO Evaluated 20/92
+[23:52:28] INFO Evaluated 30/92
+[23:54:31] INFO Evaluated 40/92
+[23:56:37] INFO Evaluated 50/92
+[23:58:35] INFO Evaluated 60/92
+[00:00:34] INFO Evaluated 70/92
+[00:02:47] INFO Evaluated 80/92
+[00:05:04] INFO Evaluated 90/92
+[00:05:28] INFO Evaluated 92/92
+[00:05:28] INFO ================================================================
+[00:05:28] INFO   dice_WT            mean=0.8909 median=0.9215 std=0.0883 (inf=0)
+[00:05:28] INFO   dice_TC            mean=0.8386 median=0.9287 std=0.2217 (inf=0)
+[00:05:28] INFO   dice_ET            mean=0.7907 median=0.8876 std=0.2459 (inf=0)
+[00:05:28] INFO   hd95_WT            mean=10.4487 median=2.6390 std=20.1197 (inf=0)
+[00:05:28] INFO   hd95_TC            mean=6.0555 median=2.2361 std=11.5102 (inf=2)
+[00:05:28] INFO   hd95_ET            mean=5.7087 median=1.4142 std=12.5470 (inf=4)
+[00:05:28] INFO   lesion_sens_WT     mean=0.7454 median=1.0000 std=0.3165 (inf=0)
+[00:05:28] INFO   lesion_sens_TC     mean=0.8196 median=1.0000 std=0.2729 (inf=0)
+[00:05:28] INFO   lesion_sens_ET     mean=0.7499 median=1.0000 std=0.2918 (inf=0)
+[00:05:28] INFO   fp_vol_WT_mm3      mean=1231.6087 median=23.0000 std=4951.6866 (inf=0)
+[00:05:28] INFO   fp_vol_ET_mm3      mean=421.3043 median=13.5000 std=1610.4455 (inf=0)
+[00:05:28] INFO ================================================================
+[00:05:28] INFO Wrote dice_results.csv, hd95_results.csv, lesion_sensitivity.csv, false_positive_analysis.csv, 
+validation_summary.csv
+[00:05:40] INFO Saved validation overlays -> d:\pixels-to-prognosis\visualizations\validation_overlays\val_overlays.png

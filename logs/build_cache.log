@@ -1,0 +1,32 @@
+﻿python : [17:32:20] INFO Building cache for 572 cases (457 train + 115 test)
+At line:15 char:4306
++ ... code\ripgrep\bin'; python src/build_cache.py --workers 4 2>&1 | Tee-O ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([17:32:20] INFO...ain + 115 test):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+[17:33:01] INFO cache 50/572 (ok=50 cached=0 err=0)
+[17:33:38] INFO cache 100/572 (ok=100 cached=0 err=0)
+[17:34:12] INFO cache 150/572 (ok=150 cached=0 err=0)
+[17:34:44] INFO cache 200/572 (ok=200 cached=0 err=0)
+[17:35:18] INFO cache 250/572 (ok=250 cached=0 err=0)
+[17:35:53] INFO cache 300/572 (ok=300 cached=0 err=0)
+[17:36:28] INFO cache 350/572 (ok=350 cached=0 err=0)
+[17:37:03] INFO cache 400/572 (ok=400 cached=0 err=0)
+[17:37:37] INFO cache 450/572 (ok=450 cached=0 err=0)
+[17:38:09] INFO cache 500/572 (ok=500 cached=0 err=0)
+[17:38:41] INFO cache 550/572 (ok=550 cached=0 err=0)
+[17:38:55] INFO cache 572/572 (ok=572 cached=0 err=0)
+[17:38:55] INFO Cache done: ok=572 cached=0 errors=0

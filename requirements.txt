@@ -1,0 +1,18 @@
+# Pixels to Prognosis - Round 2 : Glioma Segmentation
+# Reference environment: Python 3.13, PyTorch 2.7 (CUDA build torch 2.7.1+cu118),
+# NVIDIA RTX 3050 Laptop (4.29 GB VRAM). No pretrained weights, no external data.
+#
+# Install:  pip install -r requirements.txt
+
+torch>=2.7,<2.9        # 3D convolutions, AMP; CUDA build recommended
+numpy
+scipy                  # ndimage ops (augmentations, metrics, postprocessing)
+nibabel                # NIfTI IO (grid/affine preservation)
+scikit-learn           # stratified patient-level train/val split
+pandas                 # CSV manifests, metrics tables
+matplotlib             # curves, overlays, galleries
+seaborn                # plotting theme
+monai                  # sliding_window_inference (published inference utility)
+pyyaml                 # config loading
+einops                 # tensor reshaping helpers
+tqdm                   # progress bars

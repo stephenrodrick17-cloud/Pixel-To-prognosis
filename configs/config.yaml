@@ -1,0 +1,122 @@
+# ============================================================
+# Pixels to Prognosis - Round 2 : Glioma Segmentation
+# Central configuration. Single source of truth for all phases.
+# ============================================================
+
+project:
+  name: pixels-to-prognosis
+  seed: 42                      # global random seed (documented in split artifacts)
+  root: "d:/pixels-to-prognosis"
+
+paths:
+  dataset_root: "d:/pixels-to-prognosis/participants"
+  train_dir: "d:/pixels-to-prognosis/participants/train"
+  test_dir: "d:/pixels-to-prognosis/participants/test_inputs"
+  train_manifest: "d:/pixels-to-prognosis/participants/train_manifest.csv"
+  test_ids: "d:/pixels-to-prognosis/participants/test_case_ids.csv"
+  checkpoints: "d:/pixels-to-prognosis/checkpoints"
+  logs: "d:/pixels-to-prognosis/logs"
+  predictions: "d:/pixels-to-prognosis/predictions"
+  visualizations: "d:/pixels-to-prognosis/visualizations"
+  reports: "d:/pixels-to-prognosis/reports"
+  splits_dir: "d:/pixels-to-prognosis/data/splits"
+
+data:
+  modalities: ["t1n", "t1c", "t2w", "t2f"]   # order fixed -> channel order
+  in_channels: 4
+  num_classes: 4                # 0=bg, 1=necrotic/non-enhancing core, 2=edema, 3=enhancing
+  # Label -> region definitions (competition semantics)
+  regions:
+    WT: [1, 2, 3]
+    TC: [1, 3]
+    ET: [3]
+  # Manifest lists ".nii.gz"; actual files are ".nii". Resolver tries both.
+  extension_candidates: [".nii.gz", ".nii"]
+
+preprocessing:
+  # BraTS-style volumes are already 240x240x155, 1mm isotropic, co-registered, skull-stripped.
+  # We do NOT resample by default (common grid already). Only normalize + crop + pad/patch.
+  normalize: "nonzero_zscore"    # per-modality z-score over non-zero (brain) voxels
+  clip_percentile: [0.5, 99.5]   # intensity clipping before normalization (robust)
+  crop_to_brain: true            # crop to non-zero bounding box, then pad/centre into patch
+  crop_margin: 4                 # voxels of margin around brain bbox
+  target_patch: [128, 128, 128]  # patch size fed to the network (D,H,W)
+  pad_mode: "constant"           # for centre-crop/pad to target_patch
+  mask_interp: "nearest"         # label map resampling only (identity here)
+  cache_preprocessed: true       # cache normalized+cropped volumes to data/cache
+
+model:
+  # Chosen from the Phase 6 pilot sweep (VRAM @ RTX3050 4GB, patch 96 = 1.18GB,
+  # 128/base16 = 2.68GB, 128/base24/batch1 = 2.09GB).
+  arch: "unet"                   # unet | resunet | attunet | lightunet
+  base: 24
+  depth: 4
+  dropout: 0.0
+
+augmentation:
+  flip_axes: [0, 1, 2]           # random flips per-axis
+  rotate90: true                 # random 90-degree in-plane rotations
+  scale_range: [0.9, 1.1]        # random intensity scaling
+  shift_range: [0.9, 1.1]        # random intensity shifting (after scaling)
+  gamma_range: [0.7, 1.5]        # random gamma (per volume)
+  noise_std: 0.1                 # gaussian noise added to a subset of samples
+  noise_prob: 0.15
+  affine_prob: 0.3               # small spatial affine jitter (rotation+scale)
+
+training:
+  sampler: "foreground_balanced" # foreground/ET-aware patch sampler
+  patch_size: [128, 128, 128]
+  batch_size: 1                  # 1 + grad_accum keeps effective batch >=8 on 4GB
+  num_workers: 2
+  epochs: 40
+  samples_per_epoch: 1           # patches drawn per case per epoch (1 -> 365/epoch)
+  optimizer: "adamw"
+  lr: 0.0003
+  weight_decay: 0.00001
+  lr_scheduler: "cosine"
+  warmup_epochs: 3
+  amp: true                      # mixed precision
+  grad_accum_steps: 8            # effective batch = batch_size * grad_accum_steps
+  grad_clip: 1.0
+  label_smoothing: 0.0
+  val_subset: 10                 # val cases used for per-epoch monitoring
+  # Loss: combined Dice + Cross-Entropy with ET/core emphasis
+  loss:
+    name: "dice_ce"
+    dice_weight: 1.0
+    ce_weight: 1.0
+    class_weights: [0.2, 1.0, 1.0, 2.0]   # background down-weighted, ET up-weighted
+    dice_include_background: false
+  early_stopping:
+    monitor: "val_dice_ET"       # ET is the tie-breaker region (must match quick_val_dice key)
+    mode: "max"
+    patience: 12
+  checkpoint_metric: "val_mean_dice"
+  save_top_k: 3
+
+validation:
+  split_file: "data/splits/train_val_split.json"
+  val_fraction: 0.2
+  stratify: true                 # stratify by tumour size / ET presence
+  sliding_window_overlap: 0.5
+  metrics: ["dice", "hd95", "lesion_sensitivity", "false_positive"]
+  empty_region_policy: "official" # both empty ->1, one empty ->0
+  hd95_fully_connected_first: true
+
+inference:
+  test_time_augmentation: false
+  tta_flips: [0, 1, 2]
+  sliding_window_overlap: 0.5
+  batch_size: 1
+  enforce_hierarchy: true        # ET subset of TC subset of WT
+  output_dir: "d:/pixels-to-prognosis/predictions/raw"
+  zip_name: "predictions.zip"
+
+compute:
+  # Competition budget: 9 T4 GPU-hours for final training.
+  # LOCAL reality: RTX 3050 Laptop, 4 GB VRAM. Local runs are for development/pilot.
+  budget_t4_gpu_hours: 9.0
+  local_gpu: "RTX 3050 Laptop"
+  local_vram_gb: 4.0
+  device: "cuda"
+  log_file: "logs/compute_log.csv"

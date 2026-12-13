@@ -1,0 +1,72 @@
+﻿python : [17:23:58] INFO Manifest train ids: 457 | disk train dirs: 457
+At line:15 char:4306
++ ... \ripgrep\bin'; python src/data_validation.py --workers 4 2>&1 | Tee-O ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([17:23:58] INFO...train dirs: 457:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[17:23:58] INFO Test ids: 115
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+[17:24:14] INFO Inspected 25/457 cases
+[17:24:25] INFO Inspected 50/457 cases
+[17:24:35] INFO Inspected 75/457 cases
+[17:24:46] INFO Inspected 100/457 cases
+[17:24:57] INFO Inspected 125/457 cases
+[17:25:08] INFO Inspected 150/457 cases
+[17:25:18] INFO Inspected 175/457 cases
+[17:25:29] INFO Inspected 200/457 cases
+[17:25:40] INFO Inspected 225/457 cases
+[17:25:50] INFO Inspected 250/457 cases
+[17:26:01] INFO Inspected 275/457 cases
+[17:26:11] INFO Inspected 300/457 cases
+[17:26:22] INFO Inspected 325/457 cases
+[17:26:34] INFO Inspected 350/457 cases
+[17:26:46] INFO Inspected 375/457 cases
+[17:26:57] INFO Inspected 400/457 cases
+[17:27:08] INFO Inspected 425/457 cases
+[17:27:20] INFO Inspected 450/457 cases
+[17:27:23] INFO Inspected 457/457 cases
+[17:27:23] INFO ============================================================
+[17:27:23] INFO   n_train_manifest: 457
+[17:27:23] INFO   n_train_dirs_on_disk: 457
+[17:27:23] INFO   n_test_ids: 115
+[17:27:23] INFO   inspection_limit: 457
+[17:27:23] INFO   manifest_ids_duplicated: []
+[17:27:23] INFO   manifest_ids_missing_on_disk: []
+[17:27:23] INFO   extra_dirs_not_in_manifest: []
+[17:27:23] INFO   train_test_id_overlap: []
+[17:27:23] INFO   train_shape_distribution: {'(240, 240, 155)': 457}
+[17:27:23] INFO   all_shapes_consistent_within_case: True
+[17:27:23] INFO   all_affines_consistent_within_case: True
+[17:27:23] INFO   orientation_distribution: {'LPS': 457}
+[17:27:23] INFO   cases_with_any_nan: 0
+[17:27:23] INFO   cases_with_any_inf: 0
+[17:27:23] INFO   cases_with_empty_modality: 0
+[17:27:23] INFO   cases_all_4_modalities_present: 457
+[17:27:23] INFO   cases_seg_present: 457
+[17:27:23] INFO   cases_with_invalid_labels: 0
+[17:27:23] INFO   cases_without_et: 20
+[17:27:23] INFO   cases_without_necrosis: 26
+[17:27:23] INFO   cases_without_edema: 0
+[17:27:23] INFO   cases_without_wt: 0
+[17:27:23] INFO   et_vol_mm3_mean: 21373.83
+[17:27:23] INFO   et_vol_mm3_median: 16658.0
+[17:27:23] INFO   wt_vol_mm3_mean: 94866.15
+[17:27:23] INFO   bg_pct_mean: 98.9374
+[17:27:23] INFO ============================================================
+C:\Users\asus\Lib\site-packages\requests\__init__.py:113: RequestsDependencyWarning: urllib3 (2.3.0) or chardet 
+(7.4.3)/charset_normalizer (3.4.1) doesn't match a supported version!
+  warnings.warn(
+[17:27:37] INFO Saved galleries -> d:\pixels-to-prognosis\visualizations
+[17:27:37] INFO Phase 1 complete. Artifacts written to d:\pixels-to-prognosis

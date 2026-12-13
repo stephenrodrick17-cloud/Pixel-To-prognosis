@@ -1,0 +1,5 @@
+# compute_log.csv - actual measured compute (no estimates, no T4 conversions)
+# schema: <stage>,<n_units>,<seconds>,<key=value notes...>
+inference,3,234.9,tta=False,ckpt=best_model.pt
+inference,115,223.2,tta=False,ckpt=best_model.pt
+training,38,21006.2,wall_h=5.84,effective_h=3.25,gpu=RTX 3050 Laptop,vram_gb=4.29,ram_gb=15.8,epochs_allowed=40,best_epoch=26,ckpt_metric=val_mean_dice,seed=42,sleep_gaps=epoch7+epoch29,note=NOT_a_T4__9_T4h_budget_unverified

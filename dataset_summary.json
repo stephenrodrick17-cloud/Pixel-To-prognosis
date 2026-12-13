@@ -1,0 +1,32 @@
+{
+  "n_train_manifest": 457,
+  "n_train_dirs_on_disk": 457,
+  "n_test_ids": 115,
+  "inspection_limit": 457,
+  "manifest_ids_duplicated": [],
+  "manifest_ids_missing_on_disk": [],
+  "extra_dirs_not_in_manifest": [],
+  "train_test_id_overlap": [],
+  "train_shape_distribution": {
+    "(240, 240, 155)": 457
+  },
+  "all_shapes_consistent_within_case": true,
+  "all_affines_consistent_within_case": true,
+  "orientation_distribution": {
+    "LPS": 457
+  },
+  "cases_with_any_nan": 0,
+  "cases_with_any_inf": 0,
+  "cases_with_empty_modality": 0,
+  "cases_all_4_modalities_present": 457,
+  "cases_seg_present": 457,
+  "cases_with_invalid_labels": 0,
+  "cases_without_et": 20,
+  "cases_without_necrosis": 26,
+  "cases_without_edema": 0,
+  "cases_without_wt": 0,
+  "et_vol_mm3_mean": 21373.83,
+  "et_vol_mm3_median": 16658.0,
+  "wt_vol_mm3_mean": 94866.15,
+  "bg_pct_mean": 98.9374
+}
