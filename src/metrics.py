@@ -54,6 +54,21 @@ def _surface(mask: np.ndarray) -> np.ndarray:
     return np.logical_xor(mask, er)
 
 
+def _union_slices(a: np.ndarray, b: np.ndarray, pad: int = 2):
+    """Tight bounding box (with pad) covering both masks.
+
+    Restricting the distance transform to this box is exact because every
+    surface voxel of either mask lies inside it, so the nearest-surface voxel
+    for any queried voxel is also inside it.
+    """
+    idx = np.argwhere(np.logical_or(a, b))
+    if idx.size == 0:
+        return tuple(slice(0, s) for s in a.shape)
+    lo = np.maximum(idx.min(0) - pad, 0)
+    hi = np.minimum(idx.max(0) + 1 + pad, np.asarray(a.shape))
+    return tuple(slice(int(l), int(h)) for l, h in zip(lo, hi))
+
+
 def hd95(pred: np.ndarray, gt: np.ndarray, spacing=(1.0, 1.0, 1.0)) -> float:
     """95th-percentile Hausdorff distance in mm (medpy convention)."""
     p, g = pred.sum(), gt.sum()
@@ -61,7 +76,9 @@ def hd95(pred: np.ndarray, gt: np.ndarray, spacing=(1.0, 1.0, 1.0)) -> float:
         return 0.0
     if p == 0 or g == 0:
         return float("inf")
-    s_pred, s_gt = _surface(pred), _surface(gt)
+    sl = _union_slices(pred, gt)
+    pred_c, gt_c = pred[sl], gt[sl]
+    s_pred, s_gt = _surface(pred_c), _surface(gt_c)
     dt_gt = ndimage.distance_transform_edt(~s_gt, sampling=spacing)
     dt_pred = ndimage.distance_transform_edt(~s_pred, sampling=spacing)
     d_pg = dt_gt[s_pred]

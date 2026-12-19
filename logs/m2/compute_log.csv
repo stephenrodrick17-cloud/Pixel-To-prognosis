@@ -1,0 +1,1 @@
+training,40,13223.7,source=auto_train,gpu=NVIDIA GeForce RTX 3050 Laptop GPU,gpu_total_vram_gb=4.29,peak_vram_gb=3.06,start_utc=2026-12-19T02:49:26Z,end_utc=2026-12-19T06:29:49Z,wall_h=3.673,epochs_run=40,epochs_allowed=40,best_epoch=34,best_val_dice_ET=0.88992,seed=2025,amp=True,patch=128x128x128,batch=1,grad_accum=8,cfg_hash=72489becd38a

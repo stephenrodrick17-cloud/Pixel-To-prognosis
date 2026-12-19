@@ -157,6 +157,8 @@ def train(cfg: dict, device: torch.device) -> None:
 
     ckpt_dir = Path(cfg["paths"]["checkpoints"])
     logs_dir = Path(cfg["paths"]["logs"])
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    logs_dir.mkdir(parents=True, exist_ok=True)
     best_metric = -1.0
     best_epoch = -1
     no_improve = 0
@@ -262,6 +264,10 @@ def main() -> None:
     ap.add_argument("--patch", type=int, default=0, help="override cubic patch size")
     ap.add_argument("--base", type=int, default=0, help="override base channels")
     ap.add_argument("--batch", type=int, default=0, help="override batch size")
+    ap.add_argument("--seed", type=int, default=0, help="override random seed")
+    ap.add_argument("--arch", default="", help="override architecture (unet|resunet|attunet|lightunet)")
+    ap.add_argument("--ckpt-dir", default="", help="override checkpoint dir (per-run, non-destructive)")
+    ap.add_argument("--log-dir", default="", help="override log dir (per-run)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -273,6 +279,14 @@ def main() -> None:
         cfg.setdefault("model", {})["base"] = args.base
     if args.batch:
         cfg["training"]["batch_size"] = args.batch
+    if args.seed:
+        cfg["project"]["seed"] = args.seed
+    if args.arch:
+        cfg.setdefault("model", {})["arch"] = args.arch
+    if args.ckpt_dir:
+        cfg["paths"]["checkpoints"] = str(Path(args.ckpt_dir).resolve())
+    if args.log_dir:
+        cfg["paths"]["logs"] = str(Path(args.log_dir).resolve())
     device = torch.device(cfg["compute"]["device"] if torch.cuda.is_available() else "cpu")
     LOGGER.info("Device: %s", device)
     if torch.cuda.is_available():
